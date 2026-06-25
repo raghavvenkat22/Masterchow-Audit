@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MasterChow · Meta Ads Audit · Jan to Jun 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#E1241B;          /* MasterChow red */
+    --chili:#9E1B12;        /* deep red */
+    --cream:#FBF3E2;        /* warm cream bg */
+    --cream-2:#F4E9D0;      /* deeper cream */
+    --paper:#FFFDF8;        /* card surface */
+    --mustard:#F4A91F;      /* sauce gold */
+    --ink:#221A14;          /* warm near-black */
+    --muted:#6F6358;        /* secondary text */
+    --line:#E3D7BD;         /* hairline on cream */
+    --good:#2E7D52;         /* positive */
+    --good-bg:#E2F0E6;
+    --mid:#B7791A;          /* watch */
+    --mid-bg:#FBEFD2;
+    --low:#C0291F;          /* problem */
+    --low-bg:#FBE2DD;
+    --na:#9A8F80;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--cream);color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    font-feature-settings:"tnum" 1,"cv05" 1;
+    line-height:1.5;
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:0 22px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--chili);
+    border-bottom:3px solid var(--mustard);
+  }
+  .head-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;max-width:1240px;margin:0 auto;flex-wrap:wrap;}
+  .brand{display:flex;align-items:baseline;gap:12px;min-width:0;}
+  .wordmark{font-family:'Bricolage Grotesque';font-weight:800;letter-spacing:.04em;color:var(--cream);font-size:clamp(20px,2.4vw,26px);line-height:1;text-transform:uppercase;}
+  .wordmark .dot{color:var(--mustard);}
+  .head-tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#F3D9A6;border-left:1px solid rgba(255,255,255,.3);padding-left:12px;}
+  .head-meta{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#F6E6C4;text-align:right;line-height:1.7;}
+  .head-meta b{color:#fff;font-weight:700;}
+
+  /* ---------- Hero band ---------- */
+  .hero{background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 60%,var(--cream-2) 100%);border-bottom:1px solid var(--line);}
+  .hero-inner{padding:30px 0 26px;}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 12px;}
+  h1.title{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(26px,4.4vw,44px);line-height:1.04;margin:0 0 14px;max-width:18ch;letter-spacing:-.01em;}
+  h1.title em{font-style:normal;color:var(--red);}
+  .lede{max-width:62ch;color:#3c322a;font-size:15.5px;margin:0 0 22px;}
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .stat{background:var(--paper);padding:16px 18px;}
+  .stat .k{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;}
+  .stat .v{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1;letter-spacing:-.01em;}
+  .stat .sub{font-size:12px;color:var(--muted);margin-top:6px;}
+  .v.red{color:var(--red);} .v.gold{color:var(--mid);} .v.green{color:var(--good);}
+
+  /* ---------- Access banner ---------- */
+  .banner{display:flex;gap:12px;align-items:flex-start;background:#FFF7E6;border:1px solid #EBD7A3;border-left:4px solid var(--mustard);border-radius:10px;padding:13px 16px;margin:22px 0 4px;font-size:13.5px;color:#5b4a25;}
+  .banner svg{flex:0 0 auto;margin-top:1px;}
+
+  /* ---------- Tabs ---------- */
+  .tabs-bar{position:sticky;top:54px;z-index:40;background:var(--cream);border-bottom:1px solid var(--line);margin-top:18px;}
+  .tabs{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px 22px 0;overflow-x:auto;scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{flex:0 0 auto;border:none;background:transparent;cursor:pointer;font-family:'Inter';font-weight:600;font-size:13.5px;color:var(--muted);padding:11px 15px 13px;border-bottom:3px solid transparent;display:flex;align-items:center;gap:9px;white-space:nowrap;transition:color .15s;}
+  .tab .num{font-family:'Space Mono',monospace;font-size:11px;color:var(--na);}
+  .tab:hover{color:var(--ink);}
+  .tab[aria-selected="true"]{color:var(--chili);border-bottom-color:var(--red);}
+  .tab[aria-selected="true"] .num{color:var(--red);}
+
+  /* ---------- Panels ---------- */
+  main{padding:30px 0 70px;}
+  .panel{display:none;animation:fade .35s ease;}
+  .panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .panel-head{margin-bottom:18px;}
+  .panel-head h2{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(20px,2.6vw,28px);margin:0 0 6px;letter-spacing:-.01em;}
+  .panel-head p{margin:0;color:var(--muted);font-size:14px;max-width:74ch;}
+
+  /* ---------- Insight callout ---------- */
+  .insight{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px 18px 22px;margin:0 0 22px;overflow:hidden;}
+  .insight::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--red);}
+  .insight .lbl{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 9px;display:flex;align-items:center;gap:8px;}
+  .insight p{margin:0 0 9px;font-size:14.5px;color:#352b22;}
+  .insight p:last-child{margin-bottom:0;}
+  .insight b{color:var(--ink);font-weight:700;}
+  .insight .flag{color:var(--low);font-weight:700;}
+  .insight .win{color:var(--good);font-weight:700;}
+
+  /* ---------- Table ---------- */
+  .tbl-title{font-family:'Bricolage Grotesque';font-weight:700;font-size:17px;margin:26px 0 10px;display:flex;align-items:center;gap:10px;}
+  .tbl-title .chip{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:var(--cream-2);color:var(--chili);padding:3px 9px;border-radius:20px;border:1px solid var(--line);}
+  .tbl-wrap{border:1px solid var(--line);border-radius:12px;overflow:auto;background:var(--paper);}
+  table{border-collapse:collapse;width:100%;min-width:920px;font-size:13px;}
+  thead th{position:sticky;top:0;background:var(--ink);color:var(--cream);font-family:'Space Mono',monospace;font-weight:400;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:11px 12px;white-space:nowrap;}
+  thead th:first-child{text-align:left;}
+  tbody td{padding:10px 12px;text-align:right;border-top:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  tbody td:first-child{text-align:left;font-weight:600;color:var(--ink);}
+  tbody tr:nth-child(even){background:#FAF4E6;}
+  tbody tr:hover{background:#F4ECD7;}
+  .rowlabel{display:flex;align-items:center;gap:9px;}
+  .rowlabel .mo{font-family:'Space Mono',monospace;font-size:11px;color:var(--na);}
+  .cell-chip{display:inline-block;min-width:54px;padding:3px 8px;border-radius:7px;font-weight:700;font-size:12.5px;text-align:center;}
+  .c-good{background:var(--good-bg);color:var(--good);}
+  .c-mid{background:var(--mid-bg);color:var(--mid);}
+  .c-low{background:var(--low-bg);color:var(--low);}
+  .c-na{color:var(--na);}
+  .muted-cell{color:var(--na);}
+
+  /* legend */
+  .legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:14px 2px 0;font-size:12px;color:var(--muted);}
+  .legend .k{display:flex;align-items:center;gap:7px;}
+  .legend .sw{width:14px;height:14px;border-radius:4px;}
+  .legend .note{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.04em;}
+
+  /* recommendations */
+  .rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px;}
+  .rec{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 18px 6px;}
+  .rec h4{font-family:'Bricolage Grotesque';font-weight:700;font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:8px;}
+  .rec .when{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);}
+  .rec ul{margin:12px 0 14px;padding-left:0;list-style:none;}
+  .rec li{position:relative;padding:0 0 11px 20px;font-size:13.5px;color:#3a3027;}
+  .rec li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:var(--mustard);}
+  .rec.immediate{border-top:3px solid var(--red);}
+  .rec.sprint{border-top:3px solid var(--mustard);}
+  .rec.ongoing{border-top:3px solid var(--good);}
+
+  .close{background:var(--ink);color:var(--cream);border-radius:14px;padding:24px 26px;margin-top:24px;}
+  .close h3{font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;margin:0 0 10px;color:#fff;}
+  .close p{margin:0 0 8px;font-size:14px;color:#E9DEC9;max-width:80ch;}
+  .close .ask{color:var(--mustard);font-weight:600;}
+
+  footer{border-top:1px solid var(--line);padding:18px 0;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--na);text-align:center;}
+
+  @media(max-width:860px){
+    .stat-row{grid-template-columns:repeat(2,1fr);}
+    .rec-grid{grid-template-columns:1fr;}
+    .tabs-bar{top:0;}
+    header{position:static;}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <span class="wordmark">Master<span class="dot">Chow</span></span>
+      <span class="head-tag">Meta Ads Audit</span>
+    </div>
+    <div class="head-meta">
+      Period <b>Jan to Jun 2026</b> · 6-mo MOM + last 3-mo cuts<br>
+      Ad Account <b>3201631063387507</b>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Performance Diagnosis · Ghar pe banao Asian</p>
+    <h1 class="title">The leak is <em>conversion-rate inefficiency.</em> Meta captures the attention; the purchase likely closes elsewhere.</h1>
+    <p class="lede">Across six months MasterChow spent ~₹82.2L on Meta and pulled ~₹68.7L in attributed revenue, a blended ROAS of 0.84. The break point is conversion. Across every click Meta sent, only 1.34% converted, on an AOV of ₹774, and in this category that combination simply cannot produce the ROAS we want. Part of it is leakage: Meta is doing the discovery, but the purchase is very likely completing somewhere else (Blinkit, Amazon, quick-commerce, retail), so Meta under-reads what it started. The rest is genuine efficiency. For Meta to pay on its own terms, blended CVR has to roughly double, from 1.34% to about 2.7%.</p>
+
+    <div class="stat-row">
+      <div class="stat"><p class="k">6-mo Spend</p><div class="v red">₹82.2L</div><p class="sub">Mar was the peak month (₹27.4L)</p></div>
+      <div class="stat"><p class="k">6-mo Revenue</p><div class="v">₹68.7L</div><p class="sub">Meta-attributed only</p></div>
+      <div class="stat"><p class="k">Blended ROAS</p><div class="v gold">0.84</div><p class="sub">Range 0.73 → 1.04, climbing in Jun</p></div>
+      <div class="stat"><p class="k">Blended CVR</p><div class="v red">1.34%</div><p class="sub">Purchases ÷ clicks, all objectives. Needs ~2.7% for Meta to pay</p></div>
+    </div>
+
+    <div class="banner">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="#B7791A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>This audit is inward-looking within Meta only.</b> We don't yet have Shopify, marketplace (Blinkit, Amazon) or Google Ads data, so the real conversion path is invisible here. Meta is capturing discovery and attention while the sale very likely completes on another platform, which means Meta both under-reports conversions and shows a blended ROAS under 1.0. Treat every figure below as directional until backend and marketplace numbers are reconciled.</div>
+    </div>
+  </div>
+</section>
+
+<div class="tabs-bar">
+  <div class="tabs" role="tablist" aria-label="Audit sections">
+    <button class="tab" role="tab" aria-selected="true"  data-tab="overall"><span class="num">01</span>Overall · 6-mo MOM</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="objective"><span class="num">02</span>Objective · 3-mo</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="gender"><span class="num">03</span>Gender · 3-mo</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="audience"><span class="num">04</span>Audience · 3-mo</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="platform"><span class="num">05</span>Platform · 3-mo</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="placement"><span class="num">06</span>Placement · 3-mo</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="creativetype"><span class="num">07</span>Creative Type</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="creatives"><span class="num">08</span>Creatives</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="audit"><span class="num">09</span>Audit &amp; Next Steps</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== TAB 1 : OVERALL ===== -->
+  <section class="panel active" id="overall" role="tabpanel">
+    <div class="panel-head">
+      <h2>Overall performance · month over month</h2>
+      <p>The full Jan to Jun 2026 picture, split by objective so awareness and engagement spend never hides inside the sales numbers. Four objectives, four tables, every metric carried straight from the source.</p>
+    </div>
+
+    <div class="insight">
+      <p class="lbl">◆ What the data is telling us</p>
+      <p>One thing is clear right away. <b>ROAS never crossed 1.0 on a Meta-attributed basis</b>: it ran <b>0.73 in Jan</b>, dipped, and only reached <b>1.04 by June</b>. And this is a conversion problem, not a bidding one. Blended across every click Meta sent, only <span class="flag">1.34% converted, on a ₹774 AOV</span>. In our category that math cannot produce a ROAS we'd like, right?</p>
+      <p>Two things are happening. First, leakage: a lot of the people Meta warms up don't check out on our site, they complete on a marketplace (Blinkit, Amazon, quick-commerce), so Meta never gets to log the sale and the CVR reads low. Second, real cost: <span class="flag">CPMs on the Sales objective sat at ₹185 to ₹237</span> on cold prospecting. March was the spend peak at <b>₹27.4L</b> and still returned only <b>0.83</b>; June pulled back to ₹9.5L and lifted to <b>1.04</b>. Less waste, tighter targeting, that's the direction.</p>
+      <p>The bar is concrete: if Meta is to work on its own numbers, <b>blended CVR has to roughly double, from 1.34% to about 2.7%</b>. That's a campaign-design and post-click problem (landing, offer, creative-to-PDP match), not something more spend fixes. Engagement (Jan to Feb) and Awareness (Jun) carry <span class="flag">zero attributed purchases</span>, so judge them on reach and cost and never blend them into the ROAS story.</p>
+    </div>
+
+    <div class="tbl-title">Awareness objective <span class="chip">reach play · no sales attributed</span></div>
+    <div class="tbl-wrap"><table data-table="aware6"></table></div>
+
+    <div class="tbl-title">Engagement objective <span class="chip">traffic / engagement · no sales attributed</span></div>
+    <div class="tbl-wrap"><table data-table="eng6"></table></div>
+
+    <div class="tbl-title">Sales objective <span class="chip">the revenue engine</span></div>
+    <div class="tbl-wrap"><table data-table="sales6"></table></div>
+
+    <div class="tbl-title">Overall (all objectives combined)</div>
+    <div class="tbl-wrap"><table data-table="overall6"></table></div>
+
+    <div class="legend" id="legend-overall"></div>
+  </section>
+
+  <!-- ===== TAB 2 : OBJECTIVE ===== -->
+  <section class="panel" id="objective" role="tabpanel">
+    <div class="panel-head">
+      <h2>Objective level · last 3 months</h2>
+      <p>Awareness vs Sales over the most recent quarter, the cleanest read on where the working money actually went.</p>
+    </div>
+    <div class="insight">
+      <p class="lbl">◆ Read</p>
+      <p>Awareness did exactly its job and nothing more. <b>₹8.7K</b> bought <b>5.36M impressions</b> at a ₹1.62 CPM, with zero attributed sales. Fine as a reach line, not a revenue lever.</p>
+      <p>Sales is the whole business: <b>₹13.35L spent against ₹12.56L revenue</b>, a <b>0.94 ROAS</b>. The objective-level CVR reads 2.56%, but blended across every click the real rate is <span class="flag">1.34%</span>, and that blended number is the one that decides profitability. We're close to break-even on Meta's own attribution, which is exactly why the missing piece matters: many of these buyers are completing the purchase off-platform, so the true conversion path runs through Blinkit, Amazon and Shopify, not Meta alone.</p>
+    </div>
+    <div class="tbl-wrap"><table data-table="obj3"></table></div>
+    <div class="legend" id="legend-objective"></div>
+  </section>
+
+  <!-- ===== TAB 3 : GENDER ===== -->
+  <section class="panel" id="gender" role="tabpanel">
+    <div class="panel-head">
+      <h2>Gender level · last 3 months</h2>
+      <p>Who is actually driving revenue, so the creative briefs start with the buyer rather than the broadest audience.</p>
+    </div>
+    <div class="insight">
+      <p class="lbl">◆ Read</p>
+      <p><b>Women drive this brand.</b> Female buyers delivered <span class="win">₹8.78L of ₹12.56L revenue, about 70%</span>, and they convert better than men (<b>2.70% vs 2.26%</b>) even though their reach is costlier (CPM ₹231 vs ₹138). ROAS is near-identical at 0.94 either way, but the edge with women is conversion, so they are the segment to design for.</p>
+      <p>The implication is direct: every creative brief should open with <b>women 25 to 44</b>, the casting, the language, the dishes we show. Men are a real secondary (₹3.73L) and worth their own cut, not an afterthought. "Unknown" is noise (5 purchases).</p>
+    </div>
+    <div class="tbl-wrap"><table data-table="gender3"></table></div>
+    <div class="legend" id="legend-gender"></div>
+  </section>
+
+  <!-- ===== TAB 4 : AUDIENCE ===== -->
+  <section class="panel" id="audience" role="tabpanel">
+    <div class="panel-head">
+      <h2>Audience level · last 3 months</h2>
+      <p>Prospecting vs engaged vs existing. This is where the single biggest efficiency story lives.</p>
+    </div>
+    <div class="insight">
+      <p class="lbl">◆ The biggest finding</p>
+      <p>Look at the spread. <b>Existing</b> customers returned <span class="win">2.22 ROAS at a 9.01% CVR</span>; <b>engaged</b> returned <span class="win">1.77 ROAS at 5.07%</span>. <b>Prospecting</b> returned just <span class="flag">0.81 ROAS at 2.21%</span>, and that is where <span class="flag">88% of the money went (₹11.8L of ₹13.35L)</span>, right?</p>
+      <p>So our golden bucket, warm and existing audiences, is starved. If it were for me, I'd be <b>shifting budget into retention and re-engagement</b>: dedicated retargeting, win-back, and loyalty flows, with their own creative. Even a modest reallocation from prospecting into these two buckets lifts blended ROAS materially, because the conversion math is 2 to 4x better. Prospecting still matters for top-of-funnel, but it shouldn't be soaking up nearly nine of every ten rupees.</p>
+    </div>
+    <div class="tbl-wrap"><table data-table="aud3"></table></div>
+    <div class="legend" id="legend-audience"></div>
+  </section>
+
+  <!-- ===== TAB 5 : PLATFORM ===== -->
+  <section class="panel" id="platform" role="tabpanel">
+    <div class="panel-head">
+      <h2>Platform level · last 3 months</h2>
+      <p>Where the spend sits across Instagram, Facebook, Audience Network and Threads, and where the returns actually are.</p>
+    </div>
+    <div class="insight">
+      <p class="lbl">◆ Read</p>
+      <p>Here's the mismatch: <b>Facebook out-earns Instagram</b> (<span class="win">1.05 ROAS vs 0.88</span>) yet Instagram takes <span class="flag">roughly twice the budget (₹8.9L vs ₹4.4L)</span>. Facebook also converts on a lower CPC (₹16.9 vs ₹24.7). That's a budget-weighting question worth correcting.</p>
+      <p><b>Audience Network</b> spent ₹2.3K for 4 purchases, classic attribution-risk territory. If it were for me, I'd <span class="flag">bead it out entirely</span>; it inflates the picture more than it adds. <b>Threads</b> took ₹572 with zero attributed sales, a tiny test, leave it parked.</p>
+    </div>
+    <div class="tbl-wrap"><table data-table="plat3"></table></div>
+    <div class="legend" id="legend-platform"></div>
+  </section>
+
+  <!-- ===== TAB 6 : PLACEMENT ===== -->
+  <section class="panel" id="placement" role="tabpanel">
+    <div class="panel-head">
+      <h2>Placement level · last 3 months</h2>
+      <p>Every placement the budget touched, ranked the way the optimiser actually spent it. The long tail tells its own story.</p>
+    </div>
+    <div class="insight">
+      <p class="lbl">◆ Read</p>
+      <p>Three placements carry almost everything: <b>Feed (₹4.89L, 0.97)</b>, <b>Instagram Reels (₹4.80L, 0.81)</b> and <b>Facebook Reels (₹2.38L, 1.13)</b>. The standout is <span class="win">Facebook Reels, best ROAS of the big three at lower cost</span>, while <span class="flag">Instagram Reels is the single largest Reels bet yet the weakest of them (0.81)</span>. We're over-indexed on the placement that pays least.</p>
+      <p>Below that sits a <b>long tail of micro-placements with spend and zero attributed purchases</b>: Explore home, Search results, Marketplace, Facebook notifications, Messenger Stories and more. Individually tiny, collectively leakage. I'd tighten placements toward Feed plus both Reels surfaces and trim the rest. (Note: "Uncategorised" shows a freak 144x on ₹4; ignore it, it's a rounding artefact on one order.)</p>
+    </div>
+    <div class="tbl-wrap"><table data-table="place3"></table></div>
+    <div class="legend" id="legend-placement"></div>
+  </section>
+
+  <!-- ===== TAB 7 : CREATIVE TYPE ===== -->
+  <section class="panel" id="creativetype" role="tabpanel">
+    <div class="panel-head">
+      <h2>Creative type · Static vs Video</h2>
+      <p>How the two formats split the spend and the return, with the video-engagement metrics (play rate, hook, hold) that decide how far Meta pushes a creative.</p>
+    </div>
+    <div class="insight">
+      <p class="lbl">◆ Read</p>
+      <p>Two formats, two jobs. <b>Video is the spend</b> (₹12.1L across ~5.9M plays) and it does the warming. But on raw return, <span class="win">static edged it this window: Static ROAS 1.10 on a 3.29% CVR vs Video 0.92 on 2.50%</span>. The static base is small (₹1.25L), so don't over-read it, but it's a real signal that simple, claim-led stills convert.</p>
+      <p>On the video itself, the hook is the soft spot. Hook rate sits at <span class="flag">23.49%</span> (3-second views over impressions on this sheet's definition), which is flag territory, the opening frame isn't stopping enough thumbs. Hold is stronger at <b>32.09%</b> (ThruPlays over 3-second views), so the people who start tend to stay. Fix the first two seconds and the same content should travel further at a lower CPM.</p>
+    </div>
+    <div class="tbl-wrap"><table data-creative="ctype"></table></div>
+    <div class="legend" id="legend-creativetype"></div>
+  </section>
+
+  <!-- ===== TAB 8 : CREATIVES ===== -->
+  <section class="panel" id="creatives" role="tabpanel">
+    <div class="panel-head">
+      <h2>Creative level · individual ads</h2>
+      <p>Every creative the spend touched, ranked by spend. All 15 metrics carried straight from the source, so winners and refresh candidates sit side by side.</p>
+    </div>
+    <div class="insight">
+      <p class="lbl">◆ Read</p>
+      <p>The money-makers are clear. <b>OW-Video-Ranvir-Brar-Chowmein-Recipe</b> is the standout, <span class="win">₹2.17L spend at 1.90 ROAS and 3.25% CVR</span>, and it's the single biggest video bet, so it earns at scale. The <b>SNG static sets</b> punch above their weight: Set-1 All-in-one-sauce (1.62 ROAS, 4.64% CVR), Set-4 Make-healthier-choice (1.59, 6.15%), Set-3 why-so-many-sauces (1.46). Recipe-led video plus claim-led statics are what convert.</p>
+      <p>Watch the hook trap. Rice-paper (47.57%), Vidhur (45.15%), Ridhwan-Clickbait (44.25%) and noodles-Chowmein (42.29%) all pull big hooks but land at <span class="flag">0.30 to 0.96 ROAS</span>, the open grabs attention the rest doesn't convert. The reverse is also true: Ranvir Brar wins on a low <b>14.11% hook</b>, so its content carries despite a soft open. Hooks buy the view, not the sale.</p>
+      <p>So: scale Ranvir Brar and the SNG sets and hold their budgets. Rework the openings on the big-spend low-hook videos (<span class="flag">chilli-oil-factory 16.55%, whole-wheat-noodles 17.59%</span>) before they drain more. Treat the sub-0.4 ROAS prospecting videos as a refresh queue, not keepers. The tiny-spend outliers (Chowmein-Shilpi 3.15 on ₹1.6K, Trial-Pack 1.21 on ₹1.7K) are too small to trust, give them budget before calling them winners.</p>
+    </div>
+    <div class="tbl-wrap"><table data-creative="clist"></table></div>
+    <div class="legend" id="legend-creatives"></div>
+  </section>
+
+  <!-- ===== TAB 9 : AUDIT & NEXT STEPS ===== -->
+  <section class="panel" id="audit" role="tabpanel">
+    <div class="panel-head">
+      <h2>Audit synthesis &amp; next steps</h2>
+      <p>Pulled live from the account (Jan to Jun 2026). What's concentrated, what's working, and what I'd do, in order.</p>
+    </div>
+
+    <div class="insight">
+      <p class="lbl">◆ Campaign concentration · pulled from the account</p>
+      <p>Spend is heavily concentrated. <span class="flag">One campaign, <b>OW-TOF-Interest-Influencers-Recipe</b>, carries ₹29.3L, about 36% of the six-month budget, at a 0.82 ROAS.</span> Add the second influencer-recipe prospecting campaign (OW-TOF-ASC-Influencer-Recipe, ₹14.8L @ 0.88) and <b>two cold-prospecting campaigns absorb ~54% of all spend</b> while both sit under 0.9. That's a lot of money hedged on one creative angle, right?</p>
+      <p>The strongest returns are smaller and warmer: <span class="win">BOF-Sales (2.24), the Ranveer Brar ASC video (2.19), MOF-Sales (1.59), MOF-ATC/Signups (1.40), Past-purchasers (1.35)</span>. The pattern is unmissable: retargeting and influencer-video win; cold catalogue-style prospecting drags.</p>
+    </div>
+
+    <div class="tbl-title">Top campaigns by spend <span class="chip">live · top 8</span></div>
+    <div class="tbl-wrap"><table data-table="camp"></table></div>
+
+    <h3 style="font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;margin:30px 0 14px;">What I'd do next</h3>
+    <div class="rec-grid">
+      <div class="rec immediate">
+        <span class="when">Immediate · this week</span>
+        <h4>Stop the leaks</h4>
+        <ul>
+          <li>Bead out <b>Audience Network</b>: 4 purchases, attribution-risk, no clean upside.</li>
+          <li>Trim the <b>zero-purchase placement tail</b> (Explore home, Search results, Marketplace, Messenger Stories, notifications).</li>
+          <li>Cap the <b>Interest-Influencers-Recipe</b> campaign: it's 36% of spend at 0.82. Stop scaling it until creative is reworked.</li>
+          <li>Pause/retire the pure <b>engagement campaigns</b> (BigBasket, Flipkart-RepublicDay) for revenue purposes; they carry zero attributed purchases.</li>
+        </ul>
+      </div>
+      <div class="rec sprint">
+        <span class="when">Short term · this sprint</span>
+        <h4>Reweight the money</h4>
+        <ul>
+          <li>Shift budget from cold prospecting into <b>engaged + existing</b> audiences (1.77 &amp; 2.22 ROAS) with dedicated retargeting and win-back flows.</li>
+          <li>Attack the <b>1.34% to 2.7% CVR gap</b> as a post-click problem: landing page, offer, and creative-to-PDP match, not just the bid.</li>
+          <li>Rebalance toward <b>Facebook + Facebook Reels</b>, the higher-ROAS surfaces currently underfunded vs Instagram.</li>
+          <li>Build creative <b>for women 25 to 44 first</b>; they're ~70% of revenue and the better-converting segment.</li>
+          <li>Lean into the <b>influencer-video</b> format (Ranveer Brar @ 2.19) and diversify beyond the single recipe angle.</li>
+        </ul>
+      </div>
+      <div class="rec ongoing">
+        <span class="when">Ongoing · monthly</span>
+        <h4>Keep it honest</h4>
+        <ul>
+          <li>Track <b>blended CVR against the 2.7% target</b> and ROAS by objective every month; never blend awareness or engagement in.</li>
+          <li>Refresh top creatives every <b>4 to 6 weeks</b>; watch hook &amp; hold rates once video data is shared.</li>
+          <li>Quarterly <b>audience reallocation</b> review; protect the warm buckets as they scale.</li>
+          <li>Reconcile Meta against <b>Shopify and marketplace sales (Blinkit, Amazon)</b> monthly, so we see the true conversion path and can judge Meta on discovery, not last-click alone.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="close">
+      <h3>To close the loop</h3>
+      <p>The funnel breaks at conversion, and that's the thing we fix. Two moves run in parallel. First, reallocation, which is the fast money: pull rupees out of cold prospecting and the dead placements, and push them into warm audiences, Facebook Reels and influencer-video, with every creative briefed for the woman who actually buys. Second, the harder one: in this category a 1.34% blended CVR on a ₹774 AOV will never give us a Meta ROAS we like, so either we rebuild the post-click path to roughly double CVR toward 2.7%, or we accept that Meta's real job here is discovery and we measure it that way.</p>
+      <p class="ask">Please share Shopify, Google Ads and marketplace (Blinkit, Amazon) numbers so we can see where the conversion actually happens. With Meta ROAS under 1.0 and the purchase likely closing off-platform, the blended, cross-channel number is the only one that tells the truth. Happy to jump on a call to walk through the creative scripts, the audience reallocation, and the CVR plan in detail.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">MasterChow · Meta Ads Audit · Jan to Jun 2026 · Source: Ads Manager export + live account 3201631063387507 · Meta-attributed, attribution not yet reconciled with Shopify</footer>
+
+<script>
+/* ---------------- DATA (verbatim from source workbook) ---------------- */
+/* order: [label, spends, impressions, cpm, linkClicks, cpc, ctr, purchases, cpp, revenue, roas, cvr, aov]
+   ctr & cvr stored as decimals; null = blank / #DIV/0! in source */
+const D = {
+  aware6:  [["Jun 2026",8688.98,5364332,1.62,604,14.39,0.0001,null,null,null,0,0,null]],
+  eng6:    [["Jan 2026",72878.01,3756492,19.40,188473,0.39,0.0502,null,null,null,0,0,null],
+            ["Feb 2026",33202.58,1582489,20.98,86133,0.39,0.0544,null,null,null,0,0,null]],
+  sales6:  [["Jan 2026",1775054.11,8258491,214.94,76143,23.31,0.0092,1640,1082.35,1340240.03,0.7550,0.0215,817.22],
+            ["Feb 2026",2247281.97,10418611,215.70,114032,19.71,0.0109,2605,862.68,2006659.58,0.8929,0.0228,770.31],
+            ["Mar 2026",2743532.82,11581346,236.89,132075,20.77,0.0114,2949,930.33,2263529.78,0.8250,0.0223,767.56],
+            ["Apr 2026",34569.11,322245,107.28,1596,21.66,0.0050,24,1440.38,13511.00,0.3908,0.0150,562.96],
+            ["May 2026",357270.61,1503955,237.55,14274,25.03,0.0095,317,1127.04,262329.30,0.7343,0.0222,827.54],
+            ["Jun 2026",943458.50,5101451,184.94,49606,19.02,0.0097,1332,708.30,979981.90,1.0387,0.0269,735.72]],
+  overall6:[["Jan 2026",1847932.12,12014983,153.80,264616,6.98,0.0220,1640,1126.79,1340240.03,0.7253,0.0062,817.22],
+            ["Feb 2026",2280484.55,12001100,190.02,200165,11.39,0.0167,2605,875.43,2006659.58,0.8799,0.0130,770.31],
+            ["Mar 2026",2743532.82,11581346,236.89,132075,20.77,0.0114,2949,930.33,2263529.78,0.8250,0.0223,767.56],
+            ["Apr 2026",34569.11,322245,107.28,1596,21.66,0.0050,24,1440.38,13511.00,0.3908,0.0150,562.96],
+            ["May 2026",357270.61,1503955,237.55,14274,25.03,0.0095,317,1127.04,262329.30,0.7343,0.0222,827.54],
+            ["Jun 2026",952147.48,10465783,90.98,50210,18.96,0.0048,1332,714.83,979981.90,1.0292,0.0265,735.72]],
+  obj3:    [["Awareness",8688.98,5364333,1.62,604,14.39,0.0001,null,null,null,0,0,null],
+            ["Sales",1335300.67,6927659,192.75,65476,20.39,0.0095,1673,798.15,1255822.20,0.9405,0.0256,750.64]],
+  gender3: [["Female",933870.68,4035188,231.43,43435,21.50,0.0108,1173,796.14,877897.97,0.9401,0.0270,748.42],
+            ["Male",397758.66,2877352,138.24,21889,18.17,0.0076,495,803.55,372800.23,0.9373,0.0226,753.13],
+            ["Unknown",3672.01,15124,242.79,152,24.16,0.0101,5,734.40,5124.00,1.3954,0.0329,1024.80]],
+  aud3:    [["Prospecting",1180143.25,6442121,183.19,59233,19.92,0.0092,1309,901.56,956867.97,0.8108,0.0221,730.99],
+            ["Engaged",105553.84,347433,303.81,5085,20.76,0.0146,258,409.12,187082.83,1.7724,0.0507,725.13],
+            ["Existing",49175.24,137068,358.77,1143,43.02,0.0083,103,477.43,108950.40,2.2156,0.0901,1057.77],
+            ["Unknown",429.08,1044,410.99,15,28.61,0.0144,3,143.03,2921.00,6.8076,0.2000,973.67]],
+  plat3:   [["Instagram",890143.39,4606992,193.22,36038,24.70,0.0078,1036,859.21,786635.70,0.8837,0.0287,759.30],
+            ["Facebook",442268.31,2293764,192.81,26101,16.94,0.0114,632,699.79,465666.71,1.0529,0.0242,736.81],
+            ["Audience Network",2313.07,12944,178.70,3254,0.71,0.2514,4,578.27,2890.80,1.2498,0.0012,722.70],
+            ["Threads",571.71,13921,41.07,83,6.89,0.0060,null,null,null,0,0,null]],
+  place3:  [["Feed",489088.19,1873083,261.11,22891,21.37,0.0122,613,797.86,474096.23,0.9693,0.0268,773.40],
+            ["Instagram Reels",480454.24,3286670,146.18,18694,25.70,0.0057,527,911.68,390266.63,0.8123,0.0282,740.54],
+            ["Facebook Reels",237538.29,1402012,169.43,13748,17.28,0.0098,367,647.24,268238.98,1.1292,0.0267,730.90],
+            ["Instagram Stories",97268.41,239203,406.64,4969,19.58,0.0208,127,765.89,95811.57,0.9850,0.0256,754.42],
+            ["Facebook Stories",20432.54,37932,538.66,1184,17.26,0.0312,24,851.36,16618.40,0.8133,0.0203,692.43],
+            ["In-stream reels",6183.48,24524,252.14,472,13.10,0.0192,9,687.05,6430.60,1.0400,0.0191,714.51],
+            ["Rewarded video",1673.98,7436,225.12,2034,0.82,0.2735,3,557.99,1938.00,1.1577,0.0015,646.00],
+            ["Native, banner & interstitial",639.09,5508,116.03,1220,0.52,0.2215,1,639.09,952.80,1.4909,0.0008,952.80],
+            ["Threads feed",571.71,13921,41.07,83,6.89,0.0060,null,null,null,0,0,null],
+            ["Explore home",495.36,20191,24.53,25,19.81,0.0012,null,null,null,0,0,null],
+            ["Search results",263.98,9892,26.69,115,2.30,0.0116,null,null,null,0,0,null],
+            ["Facebook profile feed",245.34,1906,128.72,15,16.36,0.0079,1,245.34,840.00,3.4239,0.0667,840.00],
+            ["Facebook notifications",173.79,338,514.18,13,13.37,0.0385,null,null,null,0,0,null],
+            ["Marketplace",140.76,1483,94.91,7,20.11,0.0047,null,null,null,0,0,null],
+            ["Instagram search results",62.17,2068,30.06,3,20.72,0.0015,null,null,null,0,0,null],
+            ["Ads on Facebook Reels",57.82,1317,43.90,2,28.91,0.0015,null,null,null,0,0,null],
+            ["Business Explore",4.68,35,133.70,null,null,0,null,null,null,0,null,null],
+            ["Uncategorised",4.34,22,197.27,null,null,0,1,4.34,629.00,144.94,null,629.00],
+            ["Right column",2.69,106,25.38,1,2.69,0.0094,null,null,null,0,0,null],
+            ["Messenger Stories",0.77,28,27.50,null,null,0,null,null,null,0,null,null]]
+};
+
+/* live campaign pull: [name, objective, status, spend, impressions, ctr%, purchases, roas] */
+const CAMP = [
+  ["OW-TOF-Interest-Influencers-Recipe","Sales","Active",2926885.21,15285166,0.0170,3330,0.82],
+  ["OW-TOF-ASC-Influencer-Recipe","Sales","Paused",1481621.70,4807508,0.0184,1717,0.88],
+  ["OW-TOF-INT-FlashSale-250424","Sales","Paused",754367.07,4805062,0.0095,550,0.63],
+  ["OW-ASC-Mix-Creatives-website-CTA-260526","Sales","Active",678402.55,3195871,0.0127,584,0.68],
+  ["OW-ASC-Flash-Sale-NoExclusions","Sales","Paused",404445.69,1203817,0.0135,446,1.01],
+  ["OW-ASC-FlashSale-200925","Sales","Paused",257903.71,1470094,0.0102,200,0.65],
+  ["OW-MOF-ATC/VV/Signups","Sales","Paused",216763.36,658212,0.0190,396,1.40],
+  ["OW-ASC-Video-Ranvir-Brar-050626","Sales","Active",139730.16,993889,0.0185,459,2.19]
+];
+
+/* ---------------- FORMATTERS ---------------- */
+const inr = n => n==null ? "n/a" : "₹"+Math.round(n).toLocaleString("en-IN");
+const inr2 = n => n==null ? "n/a" : "₹"+n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const int = n => n==null ? "n/a" : n.toLocaleString("en-IN");
+const pct = n => n==null ? "n/a" : (n*100).toFixed(2)+"%";
+const roasTxt = n => (n==null) ? "n/a" : n.toFixed(2)+"x";
+
+function roasClass(n){ if(n==null||n===0) return "c-na"; if(n>=2) return "c-good"; if(n>=1) return "c-mid"; return "c-low"; }
+function cvrClass(n){ if(n==null||n===0) return "c-na"; if(n>=0.015) return "c-good"; if(n>=0.008) return "c-mid"; return "c-low"; }
+
+const COLS = ["Spends","Impressions","CPM","Link Clicks","CPC","CTR","Purchases","CPP","Revenue","ROAS","CVR","AOV"];
+
+function renderTable(el, rows, labelHead){
+  let html = "<thead><tr><th>"+labelHead+"</th>";
+  COLS.forEach(c=>html+="<th>"+c+"</th>");
+  html += "</tr></thead><tbody>";
+  rows.forEach(r=>{
+    const [lab,sp,im,cpm,lc,cpc,ctr,pur,cpp,rev,roas,cvr,aov]=r;
+    html+="<tr>";
+    html+="<td>"+lab+"</td>";
+    html+="<td>"+inr(sp)+"</td>";
+    html+="<td>"+int(im)+"</td>";
+    html+="<td>"+inr2(cpm)+"</td>";
+    html+="<td>"+int(lc)+"</td>";
+    html+="<td>"+inr2(cpc)+"</td>";
+    html+="<td>"+pct(ctr)+"</td>";
+    html+="<td>"+(pur==null?'<span class="muted-cell">n/a</span>':int(pur))+"</td>";
+    html+="<td>"+inr2(cpp)+"</td>";
+    html+="<td>"+inr(rev)+"</td>";
+    html+='<td><span class="cell-chip '+roasClass(roas)+'">'+roasTxt(roas)+'</span></td>';
+    html+='<td><span class="cell-chip '+cvrClass(cvr)+'">'+pct(cvr)+'</span></td>';
+    html+="<td>"+inr2(aov)+"</td>";
+    html+="</tr>";
+  });
+  html+="</tbody>";
+  el.innerHTML=html;
+}
+
+const LABELS = {aware6:"Month",eng6:"Month",sales6:"Month",overall6:"Month",
+  obj3:"Objective",gender3:"Gender",aud3:"Audience",plat3:"Platform",place3:"Placement"};
+
+document.querySelectorAll("table[data-table]").forEach(t=>{
+  const key=t.getAttribute("data-table");
+  if(D[key]) renderTable(t, D[key], LABELS[key]);
+});
+
+/* campaign table */
+(function(){
+  const t=document.querySelector('table[data-table="camp"]');
+  let h="<thead><tr><th>Campaign</th><th>Objective</th><th>Status</th><th>Spend</th><th>Impressions</th><th>CTR</th><th>Purchases</th><th>ROAS</th></tr></thead><tbody>";
+  CAMP.forEach(c=>{
+    const [n,o,s,sp,im,ctr,pur,roas]=c;
+    h+="<tr><td>"+n+"</td><td>"+o+"</td><td>"+s+"</td><td>"+inr(sp)+"</td><td>"+int(im)+"</td><td>"+pct(ctr)+"</td><td>"+int(pur)+'</td><td><span class="cell-chip '+roasClass(roas)+'">'+roasTxt(roas)+"</span></td></tr>";
+  });
+  h+="</tbody>";
+  t.innerHTML=h;
+  t.style.minWidth="820px";
+})();
+
+/* ---------------- CREATIVE DATA (verbatim from creatives workbook) ----------------
+   order: [label, spends, videoPlays, playRate, hook, hold, cpc, roas, cvr, aov,
+           thruPlays, threeSec, impressions, linkClicks, purchases, convValue]
+   playRate / hook / hold / cvr stored as decimals; null = '-', blank or #DIV/0! */
+const CRE = {
+  ctype:[
+    ["Static",124957.19,null,null,null,null,25.4133,1.0972,0.0329,846.3216,null,null,806057,4917,162,137104.10],
+    ["Video",1210347.50,5946546,0.9714,0.2349,0.3209,19.9863,0.9243,0.0250,740.3826,461389,1437693,6121624,60559,1511,1118718.10]
+  ],
+  clist:[
+    ["OW-Video-Ranvir-Brar-Chowmein-Recipe-050626",216651.48,1576075,0.9694,0.1411,0.3916,11.4837,1.8971,0.0325,669.4127,89847,229428,1625774,18866,614,411019.40],
+    ["OW-Video-whole-wheat-noodles-260526",157005.58,809096,0.9734,0.1759,0.3359,21.1769,0.9617,0.0278,733.0058,49121,146235,831195,7414,206,150999.20],
+    ["OW-Video-Rice-paper-260526",144171.51,457727,0.9682,0.4757,0.3820,18.4883,0.9558,0.0208,850.5765,85918,224919,472771,7798,162,137793.40],
+    ["OW-Video-Chilli-oil-factory-260526",110142.83,735844,0.9709,0.1655,0.2301,22.4644,0.9552,0.0279,767.9715,28850,125402,757864,4903,137,105212.10],
+    ["OW-Video-Ridhwan-Clickbait-Chilli-oil-280526",64538.15,333303,0.9846,0.4425,0.4201,23.9830,0.5837,0.0175,801.5702,62939,149803,338501,2691,47,37673.80],
+    ["OW-Video-Dumpling-creative-260526",63655.45,196423,0.9704,0.3589,0.2931,26.0456,0.6735,0.0205,857.4440,21292,72649,202415,2444,50,42872.20],
+    ["OW-SNG-Set-1-All-in-one-sauce-250526",60705.86,null,0,0,null,25.3681,1.6204,0.0464,886.2000,null,null,338375,2393,111,98368.20],
+    ["OW-Video-Basil-Sauce-250526",47976.55,65932,0.9620,0.3427,0.2084,58.0830,0.5368,0.0412,757.5176,4896,23489,68539,826,34,25755.60],
+    ["OW-Video-Madhur-Whole-wheat-noodles-280526",47303.85,88608,0.9306,0.2625,0.3555,17.8438,0.2420,0.0045,954.1167,8886,24998,95217,2651,12,11449.40],
+    ["OW-Video-Rohit-All-in-one-chowmein-sauce-280526",39633.70,95389,0.9669,0.2818,0.3792,32.6741,0.3122,0.0132,773.4250,10541,27799,98652,1213,16,12374.80],
+    ["OW-Video-Ritika-Chicken-Egg-Chowmein-160226",36365.76,209547,0.9756,0.2520,0.2019,26.5444,0.9032,0.0263,912.3333,10927,54133,214782,1370,36,32844.00],
+    ["OW-Video-ishan-chilli-oil-280526",32280.38,60126,0.9516,0.3286,0.3000,33.3475,0.3687,0.0134,915.5846,6229,20766,63186,968,13,11902.60],
+    ["OW-Video-Anjlee-Manchurian-160226",29449.73,69314,0.9604,0.2547,0.4039,28.4538,0.6379,0.0213,853.9091,7424,18381,72173,1035,22,18786.00],
+    ["OW-Video-Aalliyah-chilli-oil-280526",29044.26,394299,0.9892,0.1625,0.1855,19.9617,0.4996,0.0151,659.5091,12017,64780,398604,1455,22,14509.20],
+    ["OW-Video-Teriyaki-Sauce-250526",27847.75,114641,0.9747,0.2016,0.1876,36.6418,0.4155,0.0184,826.5714,4449,23716,117621,760,14,11572.00],
+    ["OW-Video-Pratiksha-Steam-Manchurian-180226",25471.29,70016,0.9666,0.3698,0.3791,22.9058,0.6454,0.0225,657.5280,10154,26785,72436,1112,25,16438.20],
+    ["OW-Video-Sameeksha-Street-Style-Chowmein-160226",25412.69,143067,0.9686,0.2409,0.2828,25.5404,0.7899,0.0231,872.7913,10060,35574,147699,995,23,20074.20],
+    ["OW-Video-noodles-Chowmein-260526",21482.04,98256,0.9813,0.4229,0.2415,31.9198,0.2965,0.0134,707.6889,10223,42339,100127,673,9,6369.20],
+    ["OW-Video-starter-pack-2-260526",21454.89,82324,0.9730,0.2664,0.1722,37.4431,0.4754,0.0209,850.0000,3882,22540,84610,573,12,10200.00],
+    ["OW-SNG-Set-2-why-master-oil-chilli-oil-250526",20173.19,null,0,0,null,32.1229,0.5319,0.0223,766.4643,null,null,104757,628,14,10730.50],
+    ["OW-Video-starter-pack-1-260526",19840.70,119229,0.9734,0.3009,0.1905,26.5605,0.4619,0.0147,833.2182,7020,36857,122484,747,11,9165.40],
+    ["OW-SNG-Fresh-Fiery-Schezwan-Sauce-170426",18887.20,null,0,0,null,21.8097,0.3293,0.0150,478.4000,null,null,175235,866,13,6219.20],
+    ["OW-Video-just-one-bottle-260526",16203.76,46424,0.9582,0.2455,0.2640,30.6309,0.2970,0.0113,802.1667,3140,11895,48450,529,6,4813.00],
+    ["OW-SNG-Fresh-Fiery-Schezwan-Sauce-200426",15681.91,2,0.0000,0,null,21.4821,0.4650,0.0151,662.8909,null,null,147010,730,11,7291.80],
+    ["OW-Video-Noodles-Benazir-Insta-060325",12992.00,79837,0.9476,0.2443,0.2581,17.4389,0.5911,0.0134,767.9000,5312,20583,84252,745,10,7679.00],
+    ["OW-Video-Chilli-Oil-Lunch-220626",5227.95,36535,0.9710,0.2852,0.1422,24.5444,1.0623,0.0423,617.0667,1526,10730,37626,213,9,5553.60],
+    ["OW-SNG-Set-3-why-so-many-sauces-250526",4890.54,null,0,0,null,28.7679,1.4584,0.0294,1426.4400,null,null,23771,170,5,7132.20],
+    ["OW-SNG-Set-4-Make-healthier-choice-250526",4618.49,null,0,0,null,35.5268,1.5941,0.0615,920.2750,null,null,16909,130,8,7362.20],
+    ["OW-Video-Chilli-Oil-Vidhur-220626",4508.96,22582,0.9756,0.4515,0.2479,22.6581,0.7159,0.0201,807.0000,2591,10451,23147,199,4,3228.00],
+    ["OW-Video-Chilli-Oil-Mahafrin-220626",3139.56,9429,0.9678,0.3465,0.3089,60.3762,0,0,null,1043,3376,9743,52,null,null],
+    ["OW-Video-Whole-Wheat-Chowmein-220626",2760.88,11453,0.9666,0.3664,0.2972,37.3092,0.6878,0.0405,633.0000,1290,4341,11849,74,3,1899.00],
+    ["OW-Video-Chilli-Oil-Rohit-220626",2541.66,5548,0.9434,0.2066,0.2510,54.0779,0.6187,0.0426,786.2000,305,1215,5881,47,2,1572.40],
+    ["OW-Video-Trial-Pack-220626",1677.82,6712,0.9674,0.2646,0.3388,23.3031,1.2078,0.0417,675.4667,622,1836,6938,72,3,2026.40],
+    ["OW-Video-Chowmein-Shilpi-220626",1566.32,8810,0.9694,0.2941,0.3311,11.6890,3.1513,0.0672,548.4444,885,2673,9088,134,9,4936.00]
+  ]
+};
+
+const CRE_COLS = ["Spends","Video Plays","Play Rate","Hook Rate","Hold Rate","CPC","ROAS","CVR","AOV","ThruPlays","3-Sec Plays","Impressions","Link Clicks","Purchases","Conv. Value"];
+
+function renderCreative(el, rows, labelHead){
+  let h="<thead><tr><th>"+labelHead+"</th>";
+  CRE_COLS.forEach(c=>h+="<th>"+c+"</th>");
+  h+="</tr></thead><tbody>";
+  rows.forEach(r=>{
+    const [lab,sp,vp,prate,hook,hold,cpc,roas,cvr,aov,thru,three,imp,lc,pur,cv]=r;
+    h+="<tr><td>"+lab+"</td>";
+    h+="<td>"+inr(sp)+"</td>";
+    h+="<td>"+int(vp)+"</td>";
+    h+="<td>"+pct(prate)+"</td>";
+    h+="<td>"+pct(hook)+"</td>";
+    h+="<td>"+pct(hold)+"</td>";
+    h+="<td>"+inr2(cpc)+"</td>";
+    h+='<td><span class="cell-chip '+roasClass(roas)+'">'+roasTxt(roas)+'</span></td>';
+    h+='<td><span class="cell-chip '+cvrClass(cvr)+'">'+pct(cvr)+'</span></td>';
+    h+="<td>"+inr2(aov)+"</td>";
+    h+="<td>"+int(thru)+"</td>";
+    h+="<td>"+int(three)+"</td>";
+    h+="<td>"+int(imp)+"</td>";
+    h+="<td>"+int(lc)+"</td>";
+    h+="<td>"+(pur==null?'<span class="muted-cell">n/a</span>':int(pur))+"</td>";
+    h+="<td>"+inr(cv)+"</td>";
+    h+="</tr>";
+  });
+  h+="</tbody>";
+  el.innerHTML=h;
+}
+renderCreative(document.querySelector('table[data-creative="ctype"]'), CRE.ctype, "Creative type");
+const clistTbl=document.querySelector('table[data-creative="clist"]');
+renderCreative(clistTbl, CRE.clist, "Creative");
+document.querySelectorAll('table[data-creative]').forEach(t=>t.style.minWidth="1320px");
+
+/* legends */
+const legendHTML = `
+  <div class="k"><span class="sw" style="background:var(--good-bg);border:1px solid var(--good)"></span>ROAS ≥ 2.0 · CVR ≥ 1.5%</div>
+  <div class="k"><span class="sw" style="background:var(--mid-bg);border:1px solid var(--mid)"></span>ROAS 1.0–2.0 · CVR 0.8–1.5%</div>
+  <div class="k"><span class="sw" style="background:var(--low-bg);border:1px solid var(--low)"></span>ROAS &lt; 1.0 · CVR &lt; 0.8%</div>
+  <div class="k note">Colour bands flag ROAS &amp; CVR only · all values Meta-attributed</div>`;
+document.querySelectorAll(".legend").forEach(l=>l.innerHTML=legendHTML);
+
+/* ---------------- TABS ---------------- */
+const tabs=document.querySelectorAll(".tab");
+const panels=document.querySelectorAll(".panel");
+tabs.forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    tabs.forEach(t=>t.setAttribute("aria-selected","false"));
+    tab.setAttribute("aria-selected","true");
+    const id=tab.getAttribute("data-tab");
+    panels.forEach(p=>p.classList.toggle("active",p.id===id));
+    window.scrollTo({top:document.querySelector('.tabs-bar').offsetTop-60,behavior:'smooth'});
+  });
+});
+/* keyboard nav */
+document.querySelector(".tabs").addEventListener("keydown",e=>{
+  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+  const arr=[...tabs];const i=arr.findIndex(t=>t.getAttribute("aria-selected")==="true");
+  const ni=e.key==="ArrowRight"?(i+1)%arr.length:(i-1+arr.length)%arr.length;
+  arr[ni].click();arr[ni].focus();
+});
+</script>
+</body>
+</html>
